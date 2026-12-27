@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-editorial: "Noto Serif Devanagari", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans-editorial: "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-paper: #fbfbf8;
+  --color-paper-surface: #ffffff;
+  --color-paper-subtle: #f4f2ec;
+  --color-ink: #1c1b19;
+  --color-ink-secondary: #54524c;
+  --color-ink-muted: #706d65;
+  --color-hairline: #e4e1d9;
+  --color-accent: #1e3a8a;
+  --color-accent-hover: #172554;
+  --color-whatsapp: #14532d;
+  --color-whatsapp-hover: #0d3b1f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans-editorial);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.8;
+  }
+
+  ::selection {
+    background-color: #dbeafe;
+    color: #172554;
+  }
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-editorial-sans {
+  font-family: var(--font-sans-editorial);
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full-width {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+}
